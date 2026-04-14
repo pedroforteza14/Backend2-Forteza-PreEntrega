@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Perfil</title>
+</head>
+<body>
+
+  <h1 id="welcome" style="font-size:40px; font-family:Arial;"></h1>
+
+<script>
+  fetch('/api/users/current', {
+    credentials: 'include'
+  })
+    .then(res => res.json())
+    .then(data => {
+      const title = document.getElementById('welcome');
+
+      if (!data.user) {
+        title.innerText = "No estás logueado";
+      } else {
+        title.innerText = `Hola, ${data.user.first_name}`;
+      }
+    })
+    .catch(() => {
+      document.getElementById('welcome').innerText = "Error cargando usuario";
+    });
+</script>
+<a href="/api/users/logout">Cerrar sesión</a>
+</body>
+</html>

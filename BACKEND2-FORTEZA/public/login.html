@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+<body>
+
+  <h2>Login</h2>
+
+  <form id="loginForm">
+    <input type="email" name="email" placeholder="Email" required />
+    <br><br>
+    <input type="password" name="password" placeholder="Password" required />
+    <br><br>
+    <button type="submit">Login</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+
+      const data = {
+        email: formData.get("email"),
+        password: formData.get("password")
+      };
+
+      const res = await fetch('/api/users/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data),
+        credentials: 'include' // 🔥 CLAVE
+      });
+
+      if (res.redirected) {
+        window.location.href = res.url;
+      } else {
+        alert("Error en login");
+      }
+    });
+  </script>
+
+</body>
+</html>
